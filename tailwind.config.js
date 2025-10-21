@@ -1,9 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        darkBg: '#0b0b0f',
+        glass: 'rgba(255, 255, 255, 0.05)',
+      },
+      boxShadow: {
+        glow: '0 0 30px rgba(255, 255, 255, 0.05)',
+      },
+      backdropBlur: {
+        xs: '2px',
+      },
+    },
   },
   plugins: [],
-}
-
+};
