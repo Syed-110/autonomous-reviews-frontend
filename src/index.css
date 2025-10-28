@@ -29,3 +29,14 @@
   animation: shadowPulse 0.6s linear infinite;
 }
 
+/* 3D Flip Animations */
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
