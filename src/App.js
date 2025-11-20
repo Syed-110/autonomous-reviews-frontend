@@ -14,10 +14,8 @@ function MainApp() {
   const { isAuthenticated } = useSelector((state) => state.user);
 
   return (
-    <div className='font-sans min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.05),transparent_70%)] bg-[#0b0b0f] text-white relative overflow-hidden'>
-      {/* Faint background mist effects */}
-      <div className='absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.04),transparent_70%)] pointer-events-none'></div>
-      <div className='absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.03),transparent_80%)] pointer-events-none'></div>
+    <div className='font-sans min-h-screen bg-darkBg text-white relative overflow-hidden selection:bg-white selection:text-black'>
+
 
       <Header />
       <Loader />

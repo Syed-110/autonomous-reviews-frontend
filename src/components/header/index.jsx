@@ -24,14 +24,14 @@ export default function Header() {
   const navLinks = ['Features', 'How It Works', 'Privacy', 'FAQ'];
 
   return (
-    <header className='fixed top-0 left-0 w-full z-50 bg-[rgba(15,15,20,0.6)] backdrop-blur-2xl border-b border-white/10 shadow-[0_0_30px_rgba(255,255,255,0.05)]'>
+    <header className='fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10'>
       <div className='container mx-auto flex justify-between items-center h-20 px-6'>
         {/* Logo */}
         <div
-          className='text-xl md:text-2xl font-bold text-white tracking-wide cursor-pointer hover:text-gray-300 transition-all'
+          className='text-xl md:text-2xl font-bold text-white tracking-wide cursor-pointer hover:opacity-80 transition-opacity'
           onClick={() => navigate('/')}
         >
-          <span className='bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-300 to-gray-500'>
+          <span>
             Autonomous Reviews
           </span>
         </div>
@@ -42,7 +42,7 @@ export default function Header() {
             <a
               key={link}
               href={`#${link.toLowerCase().replace(/\s/g, '-')}`}
-              className='text-gray-300 hover:text-white transition-colors text-sm font-medium'
+              className='text-gray-400 hover:text-white transition-colors text-sm font-medium uppercase tracking-wider'
             >
               {link}
             </a>
@@ -51,14 +51,14 @@ export default function Header() {
           {isAuthenticated ? (
             <button
               onClick={handleLogout}
-              className='px-5 py-2 rounded-full bg-white text-gray-900 font-semibold hover:scale-105 transition-transform'
+              className='px-6 py-2 rounded-full bg-white text-black font-bold hover:bg-gray-200 transition-colors'
             >
               Logout
             </button>
           ) : (
             <button
               onClick={handleGetStarted}
-              className='px-6 py-2 rounded-full bg-gradient-to-r from-gray-100 to-gray-400 text-gray-900 font-semibold hover:scale-105 transition-transform shadow-[0_0_15px_rgba(255,255,255,0.2)]'
+              className='px-6 py-2 rounded-full bg-white text-black font-bold hover:bg-gray-200 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.2)]'
             >
               Get Started
             </button>
@@ -78,13 +78,13 @@ export default function Header() {
 
       {/* Mobile Dropdown */}
       {isMobileMenuOpen && (
-        <div className='md:hidden bg-[rgba(20,20,25,0.95)] backdrop-blur-2xl border-t border-white/10'>
-          <ul className='flex flex-col items-center space-y-4 py-6'>
+        <div className='md:hidden bg-black border-t border-white/10'>
+          <ul className='flex flex-col items-center space-y-6 py-8'>
             {navLinks.map((link) => (
               <li key={link}>
                 <a
                   href={`#${link.toLowerCase().replace(/\s/g, '-')}`}
-                  className='text-gray-200 text-lg hover:text-white transition'
+                  className='text-gray-300 text-lg hover:text-white transition uppercase tracking-wide'
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link}
@@ -95,14 +95,14 @@ export default function Header() {
               {isAuthenticated ? (
                 <button
                   onClick={handleLogout}
-                  className='bg-white text-gray-900 px-6 py-2 rounded-full font-semibold shadow-md hover:scale-105 transition-transform'
+                  className='bg-white text-black px-8 py-3 rounded-full font-bold shadow-md hover:scale-105 transition-transform'
                 >
                   Logout
                 </button>
               ) : (
                 <button
                   onClick={handleGetStarted}
-                  className='bg-gradient-to-r from-gray-100 to-gray-400 text-gray-900 px-6 py-2 rounded-full font-semibold hover:scale-105 transition-transform shadow-md'
+                  className='bg-white text-black px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform shadow-md'
                 >
                   Get Started
                 </button>

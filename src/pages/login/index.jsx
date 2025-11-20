@@ -73,121 +73,139 @@ export default function LoginPage() {
   };
 
   return (
-    <div className='relative flex items-center justify-center min-h-[calc(100vh-5rem)] bg-[#0b0b0f] text-white overflow-hidden'>
-      {/* Background lights */}
-      <div className='absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.05),transparent_70%)]'></div>
-      <div className='absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.04),transparent_80%)]'></div>
+    <div className='relative flex items-center justify-center min-h-[calc(100vh-5rem)] bg-black text-white overflow-hidden selection:bg-white selection:text-black'>
+      {/* Clean background */}
+      <div className='absolute inset-0 bg-black'></div>
 
-      {/* Flip container */}
-      <div
-        className={`relative w-96 h-[540px] transition-transform duration-700 transform-style-preserve-3d ${
-          isFlipped ? 'rotate-y-180' : ''
-        }`}
-      >
-        {/* LOGIN SIDE */}
-        <div className='absolute inset-0 bg-white/5 backdrop-blur-2xl text-white rounded-2xl border border-white/10 shadow-[0_0_30px_rgba(255,255,255,0.1)] flex flex-col justify-center items-center px-8 backface-hidden'>
-          <h2 className='text-3xl font-extrabold mb-10'>Welcome Back</h2>
+      {/* Main Container */}
+      <div className='relative w-full max-w-md p-8 z-10'>
 
-          <div className='relative w-full mb-4'>
-            <AnimatedInput
-              label='Username'
-              delayStep={50}
-              value={loginValues.username}
-              onChange={(val) =>
-                setLoginValues({ ...loginValues, username: val })
-              }
-            />
-            <ValidationError message={loginErrors.username} />
-          </div>
-
-          <div className='relative w-full mb-4'>
-            <AnimatedInput
-              label='Password'
-              delayStep={50}
-              type='password'
-              showToggle
-              value={loginValues.password}
-              onChange={(val) =>
-                setLoginValues({ ...loginValues, password: val })
-              }
-            />
-            <ValidationError message={loginErrors.password} />
-          </div>
-
-          <button
-            onClick={handleLogin}
-            className='w-full mt-8 bg-gradient-to-r from-gray-200 to-gray-400 text-gray-900 py-2.5 rounded-lg 
-                       font-semibold hover:scale-[1.03] transition-all'
-          >
-            Login
-          </button>
-
-          <p className='text-sm mt-6 text-gray-400'>
-            Don’t have an account?{' '}
-            <button
-              onClick={() => setIsFlipped(true)}
-              className='text-white font-semibold hover:underline'
-            >
-              Sign up
-            </button>
-          </p>
-        </div>
-
-        {/* SIGNUP SIDE */}
-        <div
-          className='absolute inset-0 bg-white/5 backdrop-blur-2xl text-white rounded-2xl border border-white/10 
-                        shadow-[0_0_30px_rgba(255,255,255,0.1)] flex flex-col justify-center items-center px-8 rotate-y-180 backface-hidden'
-        >
-          <h2 className='text-3xl font-extrabold mb-10'>Create Account</h2>
-
-          {[
-            { key: 'fullName', label: 'Full Name', type: 'text' },
-            { key: 'email', label: 'Email', type: 'email' },
-            {
-              key: 'password',
-              label: 'Password',
-              type: 'password',
-              showToggle: true,
-            },
-            {
-              key: 'confirmPassword',
-              label: 'Confirm Password',
-              type: 'password',
-              showToggle: true,
-            },
-          ].map(({ key, label, type, showToggle }) => (
-            <div key={key} className='relative w-full mb-4'>
-              <AnimatedInput
-                label={label}
-                delayStep={50}
-                type={type}
-                showToggle={showToggle}
-                value={signupValues[key]}
-                onChange={(val) =>
-                  setSignupValues({ ...signupValues, [key]: val })
-                }
-              />
-              <ValidationError message={signupErrors[key]} />
-            </div>
-          ))}
-
-          <button
-            onClick={handleSignup}
-            className='w-full mt-8 bg-gradient-to-r from-gray-200 to-gray-400 text-gray-900 py-2.5 rounded-lg 
-                       font-semibold hover:scale-[1.03] transition-all'
-          >
-            Sign Up
-          </button>
-
-          <p className='text-sm mt-6 text-gray-400'>
-            Already have an account?{' '}
+        {/* Mode Switcher (Login / Signup) */}
+        <div className='flex justify-center mb-12 relative'>
+          <div className='relative flex bg-white/5 rounded-full p-1 border border-white/10'>
+            <div
+              className={`absolute top-1 bottom-1 w-[calc(50%-4px)] bg-white rounded-full transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${isFlipped ? 'left-[calc(50%)]' : 'left-1'
+                }`}
+            ></div>
             <button
               onClick={() => setIsFlipped(false)}
-              className='text-white font-semibold hover:underline'
+              className={`relative z-10 px-8 py-2 text-sm font-bold transition-colors duration-300 ${!isFlipped ? 'text-black' : 'text-gray-400 hover:text-white'
+                }`}
             >
-              Log in
+              Login
             </button>
-          </p>
+            <button
+              onClick={() => setIsFlipped(true)}
+              className={`relative z-10 px-8 py-2 text-sm font-bold transition-colors duration-300 ${isFlipped ? 'text-black' : 'text-gray-400 hover:text-white'
+                }`}
+            >
+              Sign Up
+            </button>
+          </div>
+        </div>
+
+        {/* Forms Container */}
+        <div className='relative min-h-[400px]'>
+          {/* LOGIN FORM */}
+          <div
+            className={`absolute inset-0 transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${!isFlipped
+              ? 'opacity-100 translate-x-0 pointer-events-auto'
+              : 'opacity-0 -translate-x-10 pointer-events-none'
+              }`}
+          >
+            <h2 className='text-4xl font-bold mb-2 tracking-tight'>Welcome Back</h2>
+            <p className='text-gray-400 mb-8 text-sm'>Enter your credentials to access your account.</p>
+
+            <div className='space-y-6'>
+              <div className='relative'>
+                <AnimatedInput
+                  label='Username'
+                  delayStep={40}
+                  value={loginValues.username}
+                  onChange={(val) =>
+                    setLoginValues({ ...loginValues, username: val })
+                  }
+                />
+                <ValidationError message={loginErrors.username} />
+              </div>
+
+              <div className='relative'>
+                <AnimatedInput
+                  label='Password'
+                  delayStep={40}
+                  type='password'
+                  showToggle
+                  value={loginValues.password}
+                  onChange={(val) =>
+                    setLoginValues({ ...loginValues, password: val })
+                  }
+                />
+                <ValidationError message={loginErrors.password} />
+              </div>
+
+              <button
+                onClick={handleLogin}
+                className='w-full mt-4 bg-white text-black py-4 rounded-lg font-bold tracking-wide
+                           hover:scale-[1.02] active:scale-[0.98] transition-all duration-300
+                           shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]'
+              >
+                Login
+              </button>
+            </div>
+          </div>
+
+          {/* SIGNUP FORM */}
+          <div
+            className={`absolute inset-0 transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${isFlipped
+              ? 'opacity-100 translate-x-0 pointer-events-auto'
+              : 'opacity-0 translate-x-10 pointer-events-none'
+              }`}
+          >
+            <h2 className='text-4xl font-bold mb-2 tracking-tight'>Create Account</h2>
+            <p className='text-gray-400 mb-8 text-sm'>Join us and start your journey today.</p>
+
+            <div className='space-y-5'>
+              {[
+                { key: 'fullName', label: 'Full Name', type: 'text' },
+                { key: 'email', label: 'Email', type: 'email' },
+                {
+                  key: 'password',
+                  label: 'Password',
+                  type: 'password',
+                  showToggle: true,
+                },
+                {
+                  key: 'confirmPassword',
+                  label: 'Confirm Password',
+                  type: 'password',
+                  showToggle: true,
+                },
+              ].map(({ key, label, type, showToggle }) => (
+                <div key={key} className='relative'>
+                  <AnimatedInput
+                    label={label}
+                    delayStep={40}
+                    type={type}
+                    showToggle={showToggle}
+                    value={signupValues[key]}
+                    onChange={(val) =>
+                      setSignupValues({ ...signupValues, [key]: val })
+                    }
+                  />
+                  <ValidationError message={signupErrors[key]} />
+                </div>
+              ))}
+
+              <button
+                onClick={handleSignup}
+                className='w-full mt-4 bg-white text-black py-4 rounded-lg font-bold tracking-wide
+                           hover:scale-[1.02] active:scale-[0.98] transition-all duration-300
+                           shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]'
+              >
+                Sign Up
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

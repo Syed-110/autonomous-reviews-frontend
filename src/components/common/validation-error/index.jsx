@@ -5,7 +5,7 @@ export default function ValidationError({ message }) {
 
   return (
     <span
-      className='absolute left-0 -bottom-5 text-xs text-red-400 font-medium'
+      className='absolute left-0 -bottom-5 text-xs text-red-500 font-medium tracking-wide'
       style={{ pointerEvents: 'none' }}
     >
       {message}
