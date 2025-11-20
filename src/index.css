@@ -5,6 +5,14 @@
 @layer base {
   body {
     @apply bg-darkBg text-white antialiased overflow-x-hidden;
+    cursor: none !important;
+  }
+
+  /* Hide default cursor on all elements */
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
   }
 
   /* Custom Scrollbar */

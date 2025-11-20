@@ -9,6 +9,7 @@ import LoginPage from './pages/login';
 import PrivateRoute from './components/private-routes';
 import DashboardPage from './pages/dashboard';
 import LandingPage from './pages/landing-page';
+import CursorTrail from './components/cursor-trail';
 
 function MainApp() {
   const { isAuthenticated } = useSelector((state) => state.user);
@@ -19,6 +20,7 @@ function MainApp() {
 
       <Header />
       <Loader />
+      <CursorTrail />
 
       <main className='pt-20 relative z-10'>
         <Routes>

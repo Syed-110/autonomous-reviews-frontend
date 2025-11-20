@@ -138,18 +138,24 @@ export default function LandingPage() {
             {features.map((f, i) => (
               <div
                 key={i}
-                className='relative group p-8 rounded-xl border border-white/10 bg-black transition-all duration-500 
-                     hover:border-white/40 hover:-translate-y-2
-                     shadow-none hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]'
+                className='relative group p-8 rounded-xl bg-black overflow-hidden transition-all duration-500 hover:-translate-y-3'
               >
+                {/* Animated gradient border */}
+                <div className='absolute inset-0 rounded-xl bg-gradient-to-r from-white via-gray-400 to-white opacity-20 group-hover:opacity-100 transition-opacity duration-500 p-[1px]'>
+                  <div className='w-full h-full bg-black rounded-xl'></div>
+                </div>
+
+                {/* Glowing background effect on hover */}
+                <div className='absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500'></div>
+
                 <div className='relative z-10 flex flex-col items-center text-center'>
-                  <div className='text-4xl mb-6 text-white group-hover:scale-110 transition-transform duration-300'>
+                  <div className='text-4xl mb-6 text-white group-hover:scale-110 transition-transform duration-500'>
                     {f.icon}
                   </div>
-                  <h3 className='text-xl font-bold mb-4 text-white'>
+                  <h3 className='text-xl font-bold mb-4 text-white group-hover:text-white transition-colors'>
                     {f.title}
                   </h3>
-                  <p className='text-gray-400 text-sm leading-relaxed group-hover:text-gray-200 transition-colors'>
+                  <p className='text-gray-400 text-sm leading-relaxed group-hover:text-gray-200 transition-colors duration-300'>
                     {f.text}
                   </p>
                 </div>
@@ -170,13 +176,20 @@ export default function LandingPage() {
             {steps.map((s) => (
               <div
                 key={s.n}
-                className='bg-transparent p-6 rounded-xl border border-white/10 hover:border-white/30 transition-colors duration-300'
+                className='relative group bg-black p-6 rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-2'
               >
-                <div className='w-16 h-16 bg-white text-black rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-[0_0_15px_rgba(255,255,255,0.3)]'>
-                  {s.n}
+                {/* Animated border */}
+                <div className='absolute inset-0 rounded-xl bg-gradient-to-br from-white via-gray-500 to-white opacity-30 group-hover:opacity-100 transition-opacity duration-500 p-[1px]'>
+                  <div className='w-full h-full bg-black rounded-xl'></div>
                 </div>
-                <h3 className='text-xl font-bold mb-3'>{s.title}</h3>
-                <p className='text-gray-400 text-sm'>{s.text}</p>
+
+                <div className='relative z-10'>
+                  <div className='w-16 h-16 bg-white text-black rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-[0_0_20px_rgba(255,255,255,0.4)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.6)] transition-all duration-500 group-hover:scale-110'>
+                    {s.n}
+                  </div>
+                  <h3 className='text-xl font-bold mb-3'>{s.title}</h3>
+                  <p className='text-gray-400 text-sm group-hover:text-gray-200 transition-colors'>{s.text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -187,27 +200,41 @@ export default function LandingPage() {
       <section id='faq' className='py-32 bg-black border-t border-white/5'>
         <div className='max-w-4xl mx-auto px-6'>
           <h2 className='text-4xl font-bold text-center mb-16'>FAQs</h2>
-          <div className='space-y-6'>
+          <div className='space-y-5'>
             {faqs.map((f, i) => {
               const active = openFaq === i;
               return (
                 <div
                   key={i}
-                  className={`bg-transparent border border-white/10 rounded-lg transition-all duration-300 ${active ? 'border-white/40 bg-white/5' : 'hover:border-white/20'
-                    }`}
+                  className='relative group overflow-hidden rounded-xl transition-all duration-300'
                 >
-                  <button
-                    onClick={() => setOpenFaq(active ? null : i)}
-                    className='w-full flex justify-between items-center px-8 py-6 font-semibold text-left text-lg'
-                  >
-                    <span>{f.q}</span>
-                    <span className={`transition-transform duration-300 ${active ? 'rotate-180' : ''}`}>
-                      {active ? <FaMinus className="text-xs" /> : <FaPlus className="text-xs" />}
-                    </span>
-                  </button>
-                  {active && (
-                    <div className='px-8 pb-6 text-gray-400 text-base animate-fadeIn'>{f.a}</div>
-                  )}
+                  {/* Animated border */}
+                  <div className={`absolute inset-0 rounded-xl transition-all duration-500 p-[1px] ${active ? 'bg-gradient-to-r from-white via-gray-400 to-white opacity-100' : 'bg-white opacity-20 group-hover:opacity-60'
+                    }`}>
+                    <div className='w-full h-full bg-black rounded-xl'></div>
+                  </div>
+
+                  {/* Glow effect */}
+                  <div className={`absolute inset-0 bg-gradient-to-br from-white/10 to-transparent transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'
+                    }`}></div>
+
+                  <div className='relative z-10'>
+                    <button
+                      onClick={() => setOpenFaq(active ? null : i)}
+                      className='w-full flex justify-between items-center px-8 py-7 font-semibold text-left text-lg transition-all duration-300 group-hover:px-10'
+                    >
+                      <span className='pr-4'>{f.q}</span>
+                      <span className={`flex items-center justify-center w-8 h-8 rounded-full transition-all duration-500 ${active ? 'rotate-180 bg-white/10' : 'rotate-0 group-hover:bg-white/5'
+                        }`}>
+                        {active ? <FaMinus className="text-xs text-white" /> : <FaPlus className="text-xs text-gray-400 group-hover:text-white" />}
+                      </span>
+                    </button>
+                    {active && (
+                      <div className='px-8 pb-7 text-gray-400 text-base leading-relaxed animate-slideUp'>
+                        {f.a}
+                      </div>
+                    )}
+                  </div>
                 </div>
               );
             })}
